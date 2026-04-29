@@ -1,0 +1,133 @@
+﻿:root {
+  --bg-main: linear-gradient(135deg, #f4f9ff 0%, #e8f2ff 50%, #f7fbff 100%);
+  --card: rgba(255, 255, 255, 0.72);
+  --line: rgba(55, 112, 201, 0.24);
+  --primary: #1f66d6;
+  --primary-dark: #1254bc;
+  --text-main: #17345f;
+  --text-subtle: #3e5f92;
+  --shadow: 0 16px 40px rgba(22, 74, 150, 0.16);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Bahnschrift, 'Trebuchet MS', 'Segoe UI', sans-serif;
+  color: var(--text-main);
+  background: var(--bg-main);
+}
+
+.app-shell {
+  width: min(1100px, calc(100vw - 2rem));
+  margin: 1rem auto;
+  min-height: calc(100vh - 2rem);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.85rem;
+}
+
+.top-bar,
+.editor-wrap,
+.status-bar {
+  background: var(--card);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+}
+
+.top-bar h1 {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+}
+
+.top-bar p {
+  margin: 0.15rem 0 0;
+  color: var(--text-subtle);
+  font-size: 0.9rem;
+}
+
+.save-btn {
+  border: none;
+  background: linear-gradient(180deg, #3f8dff, var(--primary));
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 180ms ease;
+  box-shadow: 0 12px 22px rgba(26, 95, 200, 0.35);
+}
+
+.save-btn:hover {
+  transform: translateY(-2px);
+}
+
+.save-btn:active {
+  transform: translateY(0);
+}
+
+.editor-wrap {
+  padding: 0.9rem;
+}
+
+#editor {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border: 1px solid rgba(41, 101, 193, 0.25);
+  border-radius: 14px;
+  padding: 1rem;
+  resize: none;
+  outline: none;
+  font: 500 1rem/1.65 Bahnschrift, 'Trebuchet MS', 'Segoe UI', sans-serif;
+  color: #1a3259;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 252, 255, 0.98));
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+#editor:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(31, 102, 214, 0.16);
+}
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text-subtle);
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: calc(100vw - 1rem);
+    margin: 0.5rem auto;
+    min-height: calc(100vh - 1rem);
+  }
+
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .save-btn {
+    width: 100%;
+  }
+}
+

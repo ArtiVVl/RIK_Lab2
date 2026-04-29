@@ -1,0 +1,20 @@
+{
+  "name": "lab2-electron-text-editor",
+  "version": "1.0.0",
+  "description": "Лабораторна робота 2: текстовий редактор на Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [
+    "electron",
+    "text-editor",
+    "lab2"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^41.3.0"
+  }
+}

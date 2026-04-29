@@ -1,0 +1,31 @@
+﻿<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Текстовий редактор</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div>
+          <h1>Текстовий редактор</h1>
+          <p>Electron Lab 2</p>
+        </div>
+        <button id="saveButton" class="save-btn">Зберегти (Ctrl+S)</button>
+      </header>
+
+      <main class="editor-wrap">
+        <textarea id="editor" spellcheck="false" placeholder="Почніть вводити текст тут..."></textarea>
+      </main>
+
+      <footer class="status-bar">
+        <span id="fileName">Новий файл</span>
+        <span id="charCount">Символів: 0</span>
+      </footer>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
